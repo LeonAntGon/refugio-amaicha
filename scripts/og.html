@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<!-- Imagen para compartir (1200x630). La genera scripts/build-brand.mjs, que completa los trazos del logo. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@700&family=Rosario:wght@600&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #1b54a3; color: #fff; }
+  main { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+  svg { position: absolute; fill: currentColor; }
+  .sol { width: 540px; right: 52px; top: 158px; color: #e07b45; }
+  .casa { position: absolute; left: -36px; top: 226px; width: 1290px; }
+  .nombre { left: 56px; top: 38px; height: 170px; }
+  p { position: absolute; right: 60px; top: 46px; text-align: right; font: 700 39px/1.08 Sansita, serif; }
+  .manta { position: absolute; inset: auto 0 0; height: 20px; display: grid; grid-template-columns: repeat(5, 1fr); }
+</style>
+<main>
+  <svg class="sol" viewBox="0 0 335.8 231.2">{{ROMBO}}</svg>
+  <img class="casa" src="../public/img/casa-cielo.webp" alt="">
+  <svg class="nombre" viewBox="0 0 327 122">{{NOMBRE}}</svg>
+  <p>Cinco casas en Embalse,<br>a tres cuadras del lago</p>
+  <div class="manta"><i style="background:#f0ae2c"></i><i style="background:#a4502a"></i><i style="background:#4b4f93"></i><i style="background:#8a1f34"></i><i style="background:#2f6b3c"></i></div>
+</main>
+</html>
