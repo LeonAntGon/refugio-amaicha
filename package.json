@@ -11,6 +11,7 @@
     "postbuild": "node scripts/fix-export.mjs",
     "preview": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
+    "check:responsive": "node scripts/check-responsive.mjs",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
     "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "wrangler": "4.165.0"

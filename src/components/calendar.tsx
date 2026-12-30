@@ -97,7 +97,7 @@ export function RangeCalendar({ from, to, onChange, blocked }: Props) {
           <div key={m} className="cal-month" role="group" aria-label={formatMonth(m)}>
             <p className="cal-title" aria-hidden="true">{formatMonth(m)}</p>
             <div className="cal-grid cal-weekdays" aria-hidden="true">{WEEKDAYS.map((w) => <span key={w}>{w}</span>)}</div>
-            <div className="cal-grid">
+            <div className="cal-grid cal-days">
               {daysOf(m).map((day, i) => {
                 const taken = isBlocked(day);
                 const ok = selectable(day);

@@ -55,7 +55,7 @@ export function Houses() {
                   {h.photos.slice(0, 4).map((p, i) => (
                     <li key={p.src}>
                       <button type="button" data-photo={i} aria-label={`Ampliar: ${p.alt}`}>
-                        <Picture src={p.src} alt={p.alt} sizes="(min-width: 1000px) 340px, 66vw" />
+                        <Picture src={p.src} alt={p.alt} sizes="(min-width: 1536px) 17vw, (min-width: 1024px) 20vw, (min-width: 768px) 25vw, 210px" />
                       </button>
                     </li>
                   ))}

@@ -56,7 +56,7 @@ export default async function UnitPage({ params }: Props) {
             {unit.photos.map((p, i) => (
               <li key={p.src}>
                 <button type="button" data-photo={i} aria-label={`Ampliar: ${p.alt}`}>
-                  <Picture src={p.src} alt={p.alt} sizes="(min-width: 1000px) 560px, 80vw" />
+                  <Picture src={p.src} alt={p.alt} sizes={unit.photos.length === 1 ? "(min-width: 1024px) 720px, 100vw" : i === 0 && unit.photos.length % 2 ? "(min-width: 1024px) 720px, 270px" : "(min-width: 1024px) 360px, 270px"} />
                 </button>
               </li>
             ))}

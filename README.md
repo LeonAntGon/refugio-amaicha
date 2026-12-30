@@ -10,6 +10,15 @@ npm run dev                        # http://localhost:3000
 npm run build && npm run preview   # como en Cloudflare: http://localhost:8787
 ```
 
+## Tamaños y responsive
+
+Los tamaños salen de los tokens de `:root` en `src/app/globals.css`. Las reglas y las resoluciones a probar están en `CLAUDE.md`.
+Después de cualquier cambio visual:
+
+```bash
+npm run build && npm run check:responsive   # usa el Chrome instalado; muestra una tabla y dónde dejó las capturas
+```
+
 ## Deploy en Cloudflare
 
 Una sola vez, en el panel: **Workers & Pages → Create → Import a repository →** `LeonAntGon/refugio-amaicha`.

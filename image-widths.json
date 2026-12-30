@@ -1,1 +1,1 @@
-{ "imageSizes": [96, 384], "deviceSizes": [640, 828, 1200, 1800] }
+{ "imageSizes": [96, 256, 384, 512], "deviceSizes": [640, 828, 1200, 1800] }

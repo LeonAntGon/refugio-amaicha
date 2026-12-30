@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { contactHref, site } from "@/data/site";
 import { formatDate, nightsBetween, plural } from "@/lib/dates";
-import { units } from "@/data/units";
+import { santaRosa, units } from "@/data/units";
 import { useZenttUnits } from "@/lib/use-zentt-units";
 import { createReserva, getNochesOcupadas, ZenttError } from "@/lib/zentt";
 import { RangeCalendar } from "./calendar";
@@ -198,15 +198,19 @@ export function BookingForm({ initial = units[0].slug, fixed = false }: { initia
 
   return (
     <form ref={formRef} className="form" onSubmit={onSubmit} noValidate>
+      <div className="form-when">
       {!fixed && (
         <fieldset className="picker">
           <legend>¿Dónde querés quedarte?</legend>
           <div className="picker-row">
             {units.map((u) => (
-              <label key={u.slug} style={{ "--tela": u.color, "--sobre": u.ink } as React.CSSProperties} className={u.number ? "pick pick-house" : "pick"}>
+              <Fragment key={u.slug}>
+              {u === santaRosa[0] && <span className="picker-break" />}
+              <label style={{ "--tela": u.color, "--sobre": u.ink } as React.CSSProperties} className={u.number ? "pick pick-house" : "pick"}>
                 <input type="radio" name={`${uid}-unit`} checked={slug === u.slug} onChange={() => pickUnit(u.slug)} />
                 <span>{u.number ? <><Plaque n={u.number} /><span className="sr">{u.name}</span></> : u.name}</span>
               </label>
+              </Fragment>
             ))}
           </div>
           <p className="picked" role="status"><strong>{unit.name}</strong> en {unit.place}. {unit.capacityLabel}.</p>
@@ -231,6 +235,9 @@ export function BookingForm({ initial = units[0].slug, fixed = false }: { initia
       </div>
       {errors.personas && <p className="err" data-field="personas" tabIndex={-1}>{errors.personas}</p>}
 
+      </div>
+
+      <div className="form-who">
       <div className="field">
         <label htmlFor={id("nombre")}>Nombre y apellido</label>
         <input id={id("nombre")} data-field="nombre" name="nombre" type="text" autoComplete="name" maxLength={100} placeholder="Ej. María Pérez…" required value={nombre} onChange={(e) => setNombre(e.target.value)} aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? id("e-nombre") : undefined} />
@@ -280,6 +287,7 @@ export function BookingForm({ initial = units[0].slug, fixed = false }: { initia
         {submitError && <p className="err center">{submitError} <a href={sent} target="_blank" rel="noopener">Escribir por WhatsApp</a></p>}
         {done && <p className="note center">Solicitud enviada. También podés <a href={sent} target="_blank" rel="noopener">avisar por WhatsApp</a>.</p>}
         {!live && sent && <p className="note center">Se abrió WhatsApp con tu consulta. Si no se abrió, <a href={sent} target="_blank" rel="noopener">tocá acá</a>.</p>}
+      </div>
       </div>
     </form>
   );

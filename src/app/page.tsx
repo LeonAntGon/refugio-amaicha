@@ -61,7 +61,7 @@ export default function Home() {
         </div>
         <div className="scene">
           <Rombo className="scene-sol" />
-          <Image src="/img/casa-cielo.webp" alt="Frente de Refugio Amaicha: casa blanca de dos plantas con balcón, escalera y jardín" fill preload fetchPriority="high" sizes="(min-width: 800px) 100vw, 900px" />
+          <Image src="/img/casa-cielo.webp" alt="Frente de Refugio Amaicha: casa blanca de dos plantas con balcón, escalera y jardín" fill preload fetchPriority="high" sizes="(min-width: 768px) 100vw, 780px" />
         </div>
       </section>
 
@@ -107,7 +107,7 @@ export default function Home() {
           </div>
           {santaRosa.map((u) => (
             <article key={u.slug} className="stay-card">
-              <div className="cover"><Picture src={u.photos[0].src} alt={u.photos[0].alt} sizes="(min-width: 800px) 560px, 100vw" /></div>
+              <div className="cover"><Picture src={u.photos[0].src} alt={u.photos[0].alt} sizes="(min-width: 1280px) 360px, (min-width: 640px) 50vw, 100vw" /></div>
               <h3><Link href={unitHref(u.slug)}>{u.name}</Link></h3>
               <p>{u.summary}</p>
               <p className="stay-cap">{u.slug === "camping" ? "$ 8.500 por persona (diciembre de 2026)" : u.capacityLabel}</p>
